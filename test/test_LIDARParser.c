@@ -31,8 +31,6 @@ static Return_Status_t sendMessage(uint8_t *msg, uint8_t len)
     return Parser_AddByte(&msgTest, msg[i]);
 }
 
-
-
 void test_Parser_ResetsIfInvalidHeadByte(void)
 {
     Parser_AddByte(&msgTest, RX_DATA_HEAD_BYTE);
