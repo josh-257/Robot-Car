@@ -2,20 +2,18 @@
 #include <string.h>
 
 
-
-static struct Circular_Buffer instance;
-
 static uint32_t CircularBuffer_Count(struct Circular_Buffer *c)
 {
     return (c->tail + BUFF_SIZE - c->head) % BUFF_SIZE;
 }
 
-void CircularBuffer_Init(struct Circular_Buffer *c, Item *buffer)
+void CircularBuffer_Init(struct Circular_Buffer *c, Item *buffer, uint32_t bufferSize)
 {
     c->buffer = buffer;
     c->head = 0;
     c->tail = 0;
-    memset(c->buffer, 0, BUFF_SIZE * sizeof(Item));
+    c->capacity = bufferSize;
+    memset(c->buffer, 0, c->capacity * sizeof(Item));
 }
 
 bool CircularBuffer_Put(struct Circular_Buffer *c, Item data)
@@ -25,7 +23,7 @@ bool CircularBuffer_Put(struct Circular_Buffer *c, Item data)
         return false;
     }
     c->buffer[c->tail] = data;
-    c->tail = (c->tail + 1) % BUFF_SIZE;
+    c->tail = (c->tail + 1) % c->capacity;
     return true;
 } 
 
@@ -36,7 +34,7 @@ bool CircularBuffer_Get(struct Circular_Buffer *c, Item *data)
         return false;
     }
     *data = c->buffer[c->head];
-    c->head = (c->head + 1) % BUFF_SIZE;
+    c->head = (c->head + 1) % c->capacity;
     return true;
 }
 
@@ -47,13 +45,13 @@ bool CircularBuffer_IsEmpty(struct Circular_Buffer *c)
 
 bool CircularBuffer_IsFull(struct Circular_Buffer *c)
 {
-    uint32_t tail_next = (c->tail + 1) % BUFF_SIZE;
+    uint32_t tail_next = (c->tail + 1) % c->capacity;
     return tail_next == c->head;
 }
 
 bool CircularBuffer_IsHalfFull(struct Circular_Buffer *c)
 {
-    return CircularBuffer_Count(c) >= BUFF_SIZE / 2;
+    return CircularBuffer_Count(c) >= c->capacity / 2;
 }
 
 void CircularBuffer_Clear(struct Circular_Buffer *c)

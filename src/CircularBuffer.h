@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define BUFF_SIZE (26+1) //Extra byte used by CircularBuffer_IsFull()
+#define BUFF_SIZE (255+1) //Extra byte used by CircularBuffer_IsFull()
 
 //Select type of data to be stored by circular buffer
 typedef uint16_t Item;
@@ -12,13 +12,11 @@ typedef uint16_t Item;
 struct Circular_Buffer{
     volatile uint32_t head;
     volatile uint32_t tail;
+    uint32_t capacity;
     Item *buffer;
 };
 
-
-
-
-void CircularBuffer_Init(struct Circular_Buffer *c, Item *buffer);
+void CircularBuffer_Init(struct Circular_Buffer *c, Item *buffer, uint32_t bufferSize);
 bool CircularBuffer_Put(struct Circular_Buffer *c, Item data);
 bool CircularBuffer_Get(struct Circular_Buffer *c, Item *data);
 bool CircularBuffer_IsEmpty(struct Circular_Buffer *c);
