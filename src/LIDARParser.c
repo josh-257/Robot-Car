@@ -15,9 +15,9 @@ STATIC uint8_t checkSum;
 
 STATIC uint8_t parserBuffer[MAX_DATA_LEN];
 
-static void Parser_SplitRXMessage(Msg_Data_t *msg);
+static void LIDARParser_SplitRXMessage(LIDAR_Data_t *msg);
 
-Return_Status_t Parser_AddByte(Msg_Data_t *msg, volatile uint8_t NewByte)
+Return_Status_t LIDARParser_AddByte(LIDAR_Data_t *msg, volatile uint8_t NewByte)
 {
     switch (Parserstate)
     {
@@ -37,7 +37,7 @@ Return_Status_t Parser_AddByte(Msg_Data_t *msg, volatile uint8_t NewByte)
         }
         else
         {
-            Parser_Reset();
+          LIDARParser_Reset();
         }   
         break;
     case PARSER_LOOKING_FOR_DATA:
@@ -51,17 +51,17 @@ Return_Status_t Parser_AddByte(Msg_Data_t *msg, volatile uint8_t NewByte)
     case PARSER_LOOKING_FOR_CHECKSUM:
         if(NewByte == checkSum)
         {
-            Parser_SplitRXMessage(msg);
-            Parser_Reset();
+          LIDARParser_SplitRXMessage(msg);
+          LIDARParser_Reset();
             return PARSER_DATA_FRAME_READY;
         }
-        Parser_Reset();
+        LIDARParser_Reset();
         return PARSER_CHECKSUM_ERROR;
     }
     return PARSER_IN_PROGRESS;
 } 
 
-void Parser_Reset(void)
+void LIDARParser_Reset(void)
 {
     dataIndex = 0;
     headByteCount = 0;
@@ -69,7 +69,7 @@ void Parser_Reset(void)
     Parserstate = PARSER_LOOKING_FOR_START;
 }
 
-static void Parser_SplitRXMessage(Msg_Data_t *msg)
+static void LIDARParser_SplitRXMessage(LIDAR_Data_t *msg)
 {
     msg->dist = (parserBuffer[DIST_L_INDEX]) | (parserBuffer[DIST_H_INDEX] << 8);
     msg->amps = (parserBuffer[AMP_L_INDEX]) | (parserBuffer[AMP_H_INDEX] << 8);

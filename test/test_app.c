@@ -29,9 +29,6 @@ void test_app_Exec_Should_Retrieve_LIDAR_Data_Every_Five_ms(void)
     LIDARParser_AddByte_ExpectAnyArgsAndReturn(PARSER_DATA_FRAME_READY);
     myHal_GetUARTByte_ExpectAnyArgsAndReturn(false);
     
-    
-    
-
     app_Exec();
 }
 

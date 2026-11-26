@@ -32,9 +32,9 @@ typedef struct{
     uint16_t dist;
     uint16_t amps;
     uint16_t temp;
-}Msg_Data_t;
+}LIDAR_Data_t;
 
-Return_Status_t Parser_AddByte(Msg_Data_t *msg, volatile uint8_t NewByte);
-void Parser_Reset(void);
+Return_Status_t LIDARParser_AddByte(LIDAR_Data_t *msg, volatile uint8_t NewByte);
+void LIDARParser_Reset(void);
 
 #endif // LIDARPARSER_H

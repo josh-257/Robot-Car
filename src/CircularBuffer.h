@@ -7,7 +7,7 @@
 #define BUFF_SIZE (255+1) //Extra byte used by CircularBuffer_IsFull()
 
 //Select type of data to be stored by circular buffer
-typedef uint16_t Item;
+typedef uint8_t Item;
 
 struct Circular_Buffer{
     volatile uint32_t head;
