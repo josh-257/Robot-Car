@@ -3,8 +3,7 @@
 #define MYHAL_H
 
 #include "CircularBuffer.h"
-#include "stm32f4xx_hal.h"
-#include "usart.h"
+
 #include <stdint.h>
 #include <stdbool.h>
 
