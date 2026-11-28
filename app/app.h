@@ -3,6 +3,7 @@
 
 #include "myHal.h"
 #include "LIDARParser.h"
+#include "IMUParser.h"
 #include <stdio.h>
 
 void app_Init(void);

@@ -1,0 +1,17 @@
+#ifndef PARSERDEFS_H
+#define PARSERDEFS_H
+
+typedef enum {
+    PARSER_DATA_FRAME_READY,
+    PARSER_IN_PROGRESS, 
+    PARSER_CHECKSUM_ERROR
+}Return_Status_t;
+
+typedef enum _Parser_State_t{
+    PARSER_LOOKING_FOR_START = 0,
+    PARSER_LOOKING_FOR_DATA_TYPE,
+    PARSER_LOOKING_FOR_DATA,
+    PARSER_LOOKING_FOR_CHECKSUM
+}Parser_State_t;
+
+#endif
