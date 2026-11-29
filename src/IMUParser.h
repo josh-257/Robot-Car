@@ -3,7 +3,7 @@
 #define IMUPARSER_H
 
 #include <stdint.h>
-#include "ParserDefs.h"
+#include "Defs.h"
 
 #define RX_DATA_HEAD_BYTE 0x59
 #define MAX_DATA_LEN 6
@@ -24,7 +24,7 @@ typedef struct{
     uint16_t yaw;
 }IMU_Data_t;
 
-Return_Status_t IMUParser_AddByte(IMU_Data_t *msg, volatile uint8_t NewByte);
+Parser_Return_Status_t IMUParser_AddByte(IMU_Data_t *msg, volatile uint8_t NewByte);
 void IMUParser_Reset(void);
 
 #endif // IMUPARSER_H

@@ -5,7 +5,7 @@ typedef enum {
     PARSER_DATA_FRAME_READY,
     PARSER_IN_PROGRESS, 
     PARSER_CHECKSUM_ERROR
-}Return_Status_t;
+}Parser_Return_Status_t;
 
 typedef enum _Parser_State_t{
     PARSER_LOOKING_FOR_START = 0,
@@ -13,5 +13,10 @@ typedef enum _Parser_State_t{
     PARSER_LOOKING_FOR_DATA,
     PARSER_LOOKING_FOR_CHECKSUM
 }Parser_State_t;
+
+typedef enum {
+    STATUS_OK, 
+    STATUS_FAIL
+}Return_Status_t;
 
 #endif
