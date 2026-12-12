@@ -1,5 +1,5 @@
-#ifndef PARSERDEFS_H
-#define PARSERDEFS_H
+#ifndef DEFS_H
+#define DEFS_H
 
 typedef enum {
     PARSER_DATA_FRAME_READY,
@@ -15,7 +15,9 @@ typedef enum _Parser_State_t{
 }Parser_State_t;
 
 typedef enum {
-    STATUS_OK, 
+    STATUS_OK,
+    STATUS_NO_DATA,
+    STATUS_INVALID_DATA,
     STATUS_FAIL
 }Return_Status_t;
 
