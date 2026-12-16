@@ -11,6 +11,7 @@ volatile uint8_t rxdataLIDAR, rxdataIMU;
 void myHal_Init(void)
 {
   CircularBuffer_Init(&LIDAR, LidarBuff, LIDAR_BUFF_SIZE);
+  CircularBuffer_Init(&IMU, ImuBuff, IMU_BUFF_SIZE);
   HAL_UART_Receive_IT(&huart2, (uint8_t*)&rxdataLIDAR, 1);
   HAL_UART_Receive_IT(&huart3, (uint8_t*)&rxdataIMU, 1);
 }
