@@ -17,7 +17,7 @@ STATIC uint8_t parserBuffer[MAX_DATA_LEN];
 
 static void LIDARParser_SplitRXMessage(LIDAR_Data_t *msg);
 
-Return_Status_t LIDARParser_AddByte(LIDAR_Data_t *msg, volatile uint8_t NewByte)
+Parser_Return_Status_t LIDARParser_AddByte(LIDAR_Data_t *msg, volatile uint8_t NewByte)
 {
     switch (Parserstate)
     {

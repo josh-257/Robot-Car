@@ -3,7 +3,7 @@
 #define LIDARPARSER_H
 
 #include <stdint.h>
-#include "ParserDefs.h"
+#include "Defs.h"
 
 #define RX_DATA_HEAD_BYTE 0x59
 #define MAX_DATA_LEN 6
@@ -23,7 +23,7 @@ typedef struct{
     uint16_t temp;
 }LIDAR_Data_t;
 
-Return_Status_t LIDARParser_AddByte(LIDAR_Data_t *msg, volatile uint8_t NewByte);
+Parser_Return_Status_t LIDARParser_AddByte(LIDAR_Data_t *msg, volatile uint8_t NewByte);
 void LIDARParser_Reset(void);
 
 #endif // LIDARPARSER_H

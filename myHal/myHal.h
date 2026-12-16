@@ -8,6 +8,7 @@
 #include <stdbool.h>
 
 #define LIDAR_BUFF_SIZE 256
+#define IMU_BUFF_SIZE 100
 
 typedef enum _Buffer_Type_t {LIDAR_BUFFER, IMU_BUFFER} Buffer_Type_t;
 
