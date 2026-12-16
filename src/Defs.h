@@ -1,6 +1,8 @@
 #ifndef DEFS_H
 #define DEFS_H
 
+#define DIMENSION_OF(a) (sizeof(a)/sizeof(a[0]))
+
 typedef enum {
     PARSER_DATA_FRAME_READY,
     PARSER_IN_PROGRESS, 
