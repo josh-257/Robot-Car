@@ -20,9 +20,9 @@ enum IMU_DATA_TYPE_INDEX{
 
 //Only using angular data from the IMU for my project
 typedef struct{
-    uint16_t roll;
-    uint16_t pitch;
-    uint16_t yaw;
+    int16_t roll;
+    int16_t pitch;
+    int16_t yaw;
 }IMU_Data_t;
 
 Parser_Return_Status_t IMUParser_AddByte(IMU_Data_t *msg, uint8_t NewByte);
