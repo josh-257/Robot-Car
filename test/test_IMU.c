@@ -21,13 +21,13 @@ void tearDown(void)
 
 void test_IMU_GetAngle_ShouldHandleNullParameter(void)
 {
-    uint16_t *angle = NULL;
+    float *angle = NULL;
     TEST_ASSERT_EQUAL(STATUS_FAIL, IMU_GetAngle(angle));
 }
 
 void test_IMU_GetAngle_ShouldSetAngleToLastReadingWithNoNewReadings(void)
 {
-    uint16_t angle = 50;
+    float angle = 50;
     //Return false to indicate no incoming bytes
     myHal_GetUARTByte_ExpectAnyArgsAndReturn(false);
     TEST_ASSERT_EQUAL(STATUS_NO_DATA, IMU_GetAngle(&angle));
@@ -36,19 +36,19 @@ void test_IMU_GetAngle_ShouldSetAngleToLastReadingWithNoNewReadings(void)
 
 void test_IMU_GetAngle_ShouldUpdateAngleParamWithValidIncomingData(void)
 {
-    uint16_t angle = 50;
+    float angle = 50;
     IMUDataTest.yaw = 70;
     myHal_GetUARTByte_ExpectAnyArgsAndReturn(true);
     IMUParser_AddByte_ExpectAnyArgsAndReturn(PARSER_DATA_FRAME_READY);
     IMUParser_AddByte_ReturnThruPtr_msg(&IMUDataTest);
     myHal_GetUARTByte_ExpectAnyArgsAndReturn(false);
     TEST_ASSERT_EQUAL(STATUS_OK, IMU_GetAngle(&angle));
-    TEST_ASSERT_EQUAL(70, angle);
+    TEST_ASSERT_EQUAL_FLOAT((70 / 32768.0) * 180.0, angle);
 }
 
 void test_IMU_GetAngle_ShouldUpdateAngleParamWithMostRecentYawMeasurement(void)
 {
-    uint16_t angle = 50;
+    float angle = 50;
     IMUDataTest.yaw = 70;
     
     IMUDataTest2.yaw = 100;
@@ -66,12 +66,12 @@ void test_IMU_GetAngle_ShouldUpdateAngleParamWithMostRecentYawMeasurement(void)
     myHal_GetUARTByte_ExpectAnyArgsAndReturn(false);
 
     TEST_ASSERT_EQUAL(STATUS_OK, IMU_GetAngle(&angle));
-    TEST_ASSERT_EQUAL(100, angle);
+    TEST_ASSERT_EQUAL_FLOAT((100 / 32768.0) * 180.0, angle);
 }
 
 void test_LIDAR_GetDistance_ShouldHandleValidAndInvalidDataFramesUpdatingWithMostRecentValidFrame(void)
 {
-    uint16_t angle = 50;
+    float angle = 50;
     IMUDataTest.yaw = 70;
     
     IMUDataTest2.yaw = 100;
@@ -89,32 +89,7 @@ void test_LIDAR_GetDistance_ShouldHandleValidAndInvalidDataFramesUpdatingWithMos
     myHal_GetUARTByte_ExpectAnyArgsAndReturn(false);
 
     TEST_ASSERT_EQUAL(STATUS_OK, IMU_GetAngle(&angle));
-    TEST_ASSERT_EQUAL(70, angle);
+    TEST_ASSERT_EQUAL_FLOAT((70 / 32768.0) * 180.0, angle);
 }
-
-// void test_LIDAR_GetDistance_ShouldUpdateDistanceWithMostRecentValidAmpReading(void)
-// {
-//     uint16_t distance = 50;
-//     lidarDataTest.dist = 70;
-//     lidarDataTest.amps = 200;
-
-//     lidarDataTest2.dist = 100;
-//     lidarDataTest2.amps = 20;
-
-//     myHal_GetUARTByte_ExpectAnyArgsAndReturn(true);
-
-//     LIDARParser_AddByte_ExpectAnyArgsAndReturn(PARSER_DATA_FRAME_READY);
-//     LIDARParser_AddByte_ReturnThruPtr_msg(&lidarDataTest);
-
-//     myHal_GetUARTByte_ExpectAnyArgsAndReturn(true);
-
-//     LIDARParser_AddByte_ExpectAnyArgsAndReturn(PARSER_DATA_FRAME_READY);
-//     LIDARParser_AddByte_ReturnThruPtr_msg(&lidarDataTest2);
-
-//     myHal_GetUARTByte_ExpectAnyArgsAndReturn(false);
-
-//     TEST_ASSERT_EQUAL(STATUS_OK, LIDAR_GetDistance(&distance));
-//     TEST_ASSERT_EQUAL(70, distance);
-// }
 
 #endif // TEST

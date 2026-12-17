@@ -1,9 +1,10 @@
 #include "IMU.h"
 #include "myHal.h"
+#include <stddef.h>
 
 Return_Status_t IMU_GetLastValidFrame(IMU_Data_t *lastValidFrame);
 
-Return_Status_t IMU_GetAngle(uint16_t *angle)
+Return_Status_t IMU_GetAngle(float *angle)
 {
     IMU_Data_t lastValidFrame;
 
@@ -14,7 +15,7 @@ Return_Status_t IMU_GetAngle(uint16_t *angle)
 
     
     if(status == STATUS_OK)
-        *angle = lastValidFrame.yaw;
+        *angle = (lastValidFrame.yaw / 32768.0) * 180.0;
 
     return status;
 }
@@ -31,7 +32,7 @@ Return_Status_t IMU_GetLastValidFrame(IMU_Data_t *lastValidFrame)
         {
             *lastValidFrame = currentFrame;
             newData = true;
-        }   
+        }
     }
 
     if(!newData)

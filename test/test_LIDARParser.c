@@ -3,8 +3,9 @@
 #include <string.h>
 #include "unity.h"
 #include "LIDARParser.h"
+#include "Defs.h"
 
-#define DIMENSION_OF(a) (sizeof(a)/sizeof(a[0]))
+
 
 extern Parser_State_t Parserstate;
 static Msg_Data_t msgTest;
