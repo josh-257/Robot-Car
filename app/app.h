@@ -6,6 +6,7 @@
 #include "IMUParser.h"
 #include "IMU.h"
 #include "LIDAR.h"
+#include "car.h"
 #include <stdio.h>
 
 void app_Init(void);
