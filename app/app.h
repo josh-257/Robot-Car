@@ -9,6 +9,11 @@
 #include "car.h"
 #include <stdio.h>
 
+#define DELAY_15_MS 15U
+#define MIN_DISTANCE 50
+
+typedef enum {DRIVE, SPIN, FAULT} carState;
+
 void app_Init(void);
 void app_Exec(void);
 
