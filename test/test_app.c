@@ -71,7 +71,23 @@ void test_app_Exec_Should_Stop_Car_If_No_Distance_Received(void)
     myHal_GetTick_IgnoreAndReturn(DELAY_15_MS);
     
     LIDAR_GetDistance_ExpectAnyArgsAndReturn(STATUS_NO_DATA);
-    LIDAR_GetDistance_ReturnThruPtr_distance(&dist);
+    Car_Stop_Expect();
+
+    app_Exec();
+    TEST_ASSERT_EQUAL(FAULT, state);
+
+    Car_Stop_Expect();
+    app_Exec();
+    TEST_ASSERT_EQUAL(FAULT, state);
+}
+
+void test_app_Exec_Should_Switch_FAULT_State_If_Invalid_Distance_Received(void)
+{
+    uint16_t dist = 49;
+    Car_Drive_Expect();
+    myHal_GetTick_IgnoreAndReturn(DELAY_15_MS);
+    
+    LIDAR_GetDistance_ExpectAnyArgsAndReturn(STATUS_INVALID_DATA);
     Car_Stop_Expect();
 
     app_Exec();
@@ -146,7 +162,8 @@ void test_app_Exec_Handles_Invalid_State(void)
 void test_app_Exec_Should_Poll_When_Tick_Counter_Wraps(void)
 {
     lastDistCheck = 0xFFFFFFF8U;
-    myHal_GetTick_IgnoreAndReturn(7U);      /* 15 ms after the last poll */
+    //15 ms after the last poll
+    myHal_GetTick_IgnoreAndReturn(7U); 
     Car_Drive_Expect();
     LIDAR_GetDistance_ExpectAnyArgsAndReturn(STATUS_OK);
     app_Exec();

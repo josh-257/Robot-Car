@@ -10,7 +10,7 @@
 #include <stdio.h>
 
 #define DELAY_15_MS 15U
-#define MIN_DISTANCE 50
+#define MIN_DISTANCE 50U
 
 typedef enum {DRIVE, SPIN, FAULT} carState;
 
