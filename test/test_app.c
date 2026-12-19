@@ -25,7 +25,7 @@ void tearDown(void)
 
 }
 
-void test_app_Init_Should_Initialise_All_Sub_systems(void)
+void test_app_Init_Should_InitialiseAllSubSystems(void)
 {
     myHal_Init_StopIgnore();
     myHal_Init_Expect();
@@ -35,7 +35,7 @@ void test_app_Init_Should_Initialise_All_Sub_systems(void)
     TEST_ASSERT_EQUAL(0, lastDistCheck);
 }
 
-void test_app_Exec_Should_Check_For_LIDAR_Dist_Every_15_ms(void)
+void test_app_Exec_Should_CheckForLIDARDistEvery15ms(void)
 {
     Car_Drive_Expect();
     LIDAR_GetDistance_ExpectAnyArgsAndReturn(STATUS_OK);
@@ -64,7 +64,7 @@ void test_app_Exec_Should_Check_For_LIDAR_Dist_Every_15_ms(void)
 
 }
 
-void test_app_Exec_Should_Stop_Car_If_No_Distance_Received(void)
+void test_app_Exec_Should_StopCarIfNoDistanceReceived(void)
 {
     uint16_t dist = 49;
     Car_Drive_Expect();
@@ -81,7 +81,7 @@ void test_app_Exec_Should_Stop_Car_If_No_Distance_Received(void)
     TEST_ASSERT_EQUAL(FAULT, state);
 }
 
-void test_app_Exec_Should_Switch_FAULT_State_If_Invalid_Distance_Received(void)
+void test_app_Exec_Should_SwitchFAULTStateIfInvalidDistanceReceived(void)
 {
     uint16_t dist = 49;
     Car_Drive_Expect();
@@ -98,7 +98,7 @@ void test_app_Exec_Should_Switch_FAULT_State_If_Invalid_Distance_Received(void)
     TEST_ASSERT_EQUAL(FAULT, state);
 }
 
-void test_app_Exec_Should_Stop_Car_And_Switch_State_SPIN_If_Dist_Less_Than_50cm(void)
+void test_app_Exec_Should_StooCarAndSwitchToStateSPINIfDistanceLessThan50cm(void)
 {
     uint16_t dist = 49;
     Car_Drive_Expect();
@@ -127,7 +127,7 @@ void test_app_Exec_Should_Stop_Car_And_Switch_State_SPIN_If_Dist_Less_Than_50cm(
     TEST_ASSERT_EQUAL(DRIVE, state);  
 }
 
-void test_app_Exec_Should_Find_Longest_Path(void)
+void test_app_Exec_Should_FindLongestPath(void)
 {
     state = SPIN;
     float testAngle = 180;
@@ -140,7 +140,7 @@ void test_app_Exec_Should_Find_Longest_Path(void)
     TEST_ASSERT_EQUAL(DRIVE, state);
 }
 
-void test_app_Exec_Handles_Invalid_State(void)
+void test_app_Exec_Should_HandleInvalidState(void)
 {
     state = 0xFF;
     app_Exec();
@@ -159,7 +159,7 @@ void test_app_Exec_Handles_Invalid_State(void)
     TEST_ASSERT_EQUAL(FAULT, state);
 }
 
-void test_app_Exec_Should_Poll_When_Tick_Counter_Wraps(void)
+void test_app_Exec_Should_PollWhenTickCounterWraps(void)
 {
     lastDistCheck = 0xFFFFFFF8U;
     //15 ms after the last poll
